@@ -137,3 +137,36 @@
   .backMobile { display: none; }
   .backMobile + .detail { margin-top: 0; }
 }
+
+/* ===== Langes Fest-Banner: Weihnachten & Silvester 2027 – Coming soon ===== */
+.fest { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 24px; min-height: 280px; padding: 52px 48px 36px; border-radius: 10px; border: 1px solid #d8b26a; isolation: isolate;
+  background: radial-gradient(ellipse at 82% 40%, #7a1a22 0%, transparent 55%), radial-gradient(ellipse at 12% 90%, #0f3a2a 0%, transparent 55%), linear-gradient(135deg, #2a0a10, #12080a 55%, #0c2418);
+  box-shadow: 0 0 0 1px #00000080 inset, 0 12px 40px #0008; }
+.fest::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, #ffe6a026 48%, transparent 60%); background-size: 250% 100%; animation: festSweep 7s ease-in-out infinite; }
+.festBulbs { position: absolute; top: 0; left: 0; right: 0; height: 26px; display: flex; justify-content: space-around; align-items: flex-end; border-top: 3px solid #5b3a1a; }
+.festBulbs i { width: 9px; height: 13px; border-radius: 50% 50% 55% 55%; background: #ffcf5a; box-shadow: 0 0 10px 3px #ffbd3a99; animation: festBulb 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.37s); }
+.festBulbs i:nth-child(3n) { background: #ff5a5a; box-shadow: 0 0 10px 3px #ff3a3a99; }
+.festBulbs i:nth-child(3n+1) { background: #7be08a; box-shadow: 0 0 10px 3px #4fd06a88; }
+.festSnow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.festSnow i { position: absolute; top: -10px; border-radius: 50%; background: #fff; opacity: .8; animation: festFall linear infinite; }
+.festCopy { position: relative; max-width: 720px; }
+.festEyebrow { display: inline-block; color: #e9c77f; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; margin-bottom: 8px; }
+.festCopy h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; font-family: var(--font-display, "Playfair Display", Georgia, serif); font-weight: 600; font-size: clamp(34px, 5vw, 62px); line-height: 1.05; }
+.festCopy h3 span { background: linear-gradient(100deg, #b8862e 20%, #fff2c2 40%, #e0b052 50%, #fff2c2 60%, #b8862e 80%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: festShine 4.5s linear infinite; }
+.festCopy h3 em { font-style: normal; color: #ff5a5f; font-size: .8em; animation: festBulb 2.4s ease-in-out infinite; }
+.festCopy p { margin: 12px 0 0; color: #ecdcc0; font-size: 16px; line-height: 1.5; max-width: 560px; }
+.festBurst { position: absolute; right: 190px; top: 50%; width: 0; height: 0; z-index: -1; }
+.festBurst b { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; border: 2px dotted #ffd978; opacity: 0; animation: festBurst 3.6s ease-out infinite; }
+.festBurst b:nth-child(2) { animation-delay: 1.2s; border-color: #ff8a8a; }
+.festBurst b:nth-child(3) { animation-delay: 2.4s; border-color: #9ae6ff; }
+.festBurst u { position: absolute; right: -40px; top: -90px; text-decoration: none; font-size: 88px; font-weight: 700; color: #ffffff0d; letter-spacing: .06em; }
+.festSoon { position: relative; justify-self: end; }
+.festSoon span { display: inline-block; padding: 16px 34px; border-radius: 999px; font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #3b1a05; background: linear-gradient(100deg, #d9a640 10%, #fff0b8 45%, #d9a640 80%); background-size: 220% 100%; box-shadow: 0 0 0 2px #fff3c8 inset, 0 0 26px 4px #ffc85a88; animation: festShine 3.2s linear infinite, festPulse 2.2s ease-in-out infinite; }
+@keyframes festSweep { 0%,100% { background-position: 130% 0; } 50% { background-position: -30% 0; } }
+@keyframes festBulb { 0%,100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: .35; filter: brightness(.7); } }
+@keyframes festFall { 0% { transform: translate(0,-10px); } 50% { transform: translate(14px, 150px); } 100% { transform: translate(-6px, 330px); opacity: .1; } }
+@keyframes festShine { to { background-position: -220% 0; } }
+@keyframes festBurst { 0% { transform: scale(.1); opacity: 0; } 15% { opacity: .95; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes festPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (max-width: 767px) { .fest { grid-template-columns: 1fr; padding: 48px 20px 26px; min-height: 0; gap: 18px; } .festSoon { justify-self: start; } .festSoon span { font-size: 17px; padding: 12px 24px; } .festBurst { right: 40px; } .festBurst u { font-size: 56px; } .festCopy p { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .fest *, .fest::before { animation: none !important; } }

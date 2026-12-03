@@ -29,13 +29,30 @@ export function AboutDishCards({ dishes, locale }: { dishes: MenuItem[]; locale:
     </Link>;
   })}</div>;
 }
+const FLAKES = Array.from({ length: 26 }, (_, i) => ({ x: (i * 37) % 100, d: (i * 0.53) % 7, t: 6 + (i * 7) % 6, z: 3 + (i * 5) % 5 }));
+const BULBS = Array.from({ length: 28 }, (_, i) => i);
+function FestBanner() {
+  return <div className={s.fest} role="img" aria-label="Weihnachts- und Silvester-Events 2027 – Coming soon">
+    <div className={s.festBulbs} aria-hidden="true">{BULBS.map(i=><i key={i} style={{ ['--i' as string]: i }} />)}</div>
+    <div className={s.festSnow} aria-hidden="true">{FLAKES.map((f,i)=><i key={i} style={{ left: `${f.x}%`, width: f.z, height: f.z, animationDelay: `${-f.d}s`, animationDuration: `${f.t}s` }} />)}</div>
+    <div className={s.festBurst} aria-hidden="true"><b /><b /><b /><u>2027</u></div>
+    <div className={s.festCopy}>
+      <span className={s.festEyebrow}>Festliche Events</span>
+      <h3><span>Weihnachten</span><em>&amp;</em><span>Silvester</span></h3>
+      <p>Jahreswechsel 2027 im SoRa – festliche Menüs, Lichterglanz und ein Feuerwerk an Genuss.</p>
+    </div>
+    <div className={s.festSoon}><span>Coming soon</span></div>
+  </div>;
+}
 export function AboutHub({ locale, section, motMan = false }: { locale: Locale; section?: AboutSection; motMan?: boolean }) {
   const show=(id:AboutSection)=>!section||section===id;
   return <div className={motMan ? `${s.hub} ${s.hubMotMan}` : s.hub}>
     {section && <Link className={`${s.back} ${s.backMobile}`} href={href('/ueber-uns',locale)}><Icon name="chevron-left" size={16}/>Zur Übersicht</Link>}
     {show('angebote') && <section className={`${s.section} ${s.sectionPanel}`} aria-labelledby="offers-title">
-      <div className={s.sectionHead}><div><h2 id="offers-title">Besondere Angebote</h2><p className={s.eyebrow}>Jeweils 30 Tage</p></div></div>
-      <div className={s.offerGrid}>{restaurantOffers.map(offer=>{
+      <div className={s.sectionHead}><div><h2 id="offers-title">Events &amp; Aktionen</h2><p className={s.eyebrow}>Bald bei SoRa</p></div></div>
+      <FestBanner/>
+      {/* Zwei Rabatt-Banner (Eröffnung 10 %, Sushi-Geschenk) auf Wunsch ausgeblendet – Daten bleiben in restaurant-updates.json */}
+      <div className={s.offerGrid} hidden>{restaurantOffers.map(offer=>{
         const timing=offerTiming(offer);
         return <article key={offer.id} className={`${s.offerCard} ${offer.kind==='opening'?s.opening:s.sushi}`} data-offer={offer.id}>
           <div className={s.offerPoster}>
